@@ -24,6 +24,17 @@ Stories are ordered for one agent session and one commit each. Use strict TDD fo
 - **Size:** M
 - **Status:** Blocked by S1.1
 
+### S1.2a Primitive truck model
+- **As a** developer, **I want** a low-poly primitive truck model with named wheel meshes, **so that** the vehicle has a consistent, testable visual asset.
+- **Acceptance criteria:** `buildTruck.js` returns a `THREE.Group`; the four separate wheel meshes are named `wheel_FL`, `wheel_FR`, `wheel_RL`, and `wheel_RR`; the model origin is at the body center and its forward direction is +Z; geometry stays within the default 3,000 triangle budget.
+- **Test type:** Vitest and hand-test for look.
+- **Test first:** `buildTruck.test.js` — validates wheel part names and mesh/triangle counts; hand-test model proportions and readability in the scene.
+- **Files:** `client/src/vehicle/model/buildTruck.js`, `client/src/vehicle/model/buildTruck.test.js`
+- **Depends on:** S1.1
+- **Labels:** `needs-art`
+- **Size:** S
+- **Status:** Blocked until the `needs-art` label is available.
+
 ### S1.3 Chase camera and handbrake
 - **As a** player, **I want** a chase camera and handbrake, **so that** I can see the route and control slides.
 - **Acceptance criteria:** Camera follows the truck without clipping through the test hill; handbrake input reduces rear-wheel motion and can be released to resume driving.

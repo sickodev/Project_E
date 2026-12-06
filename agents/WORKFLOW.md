@@ -10,16 +10,19 @@
 ## Flow
 
 ```text
-orchestrator → architect → qa → dev → review → owner merge → clean
+orchestrator → architect → (needs-art) designer → qa → dev → review → owner merge → clean
 ```
 
 The orchestrator selects an unblocked Ready story and worktree. The architect writes its plan, QA commits the red tests, DEV implements to green, and the architect/QA review the PR. The project owner merges. The orchestrator then cleans up the worktree and selects the next story.
+
+The Designer step runs after the Architect and before QA only when the story has the `needs-art` label. Otherwise QA follows the Architect directly.
 
 ## Labels
 
 | Label | Meaning | Set by |
 | --- | --- | --- |
 | `needs-arch` | Needs an architecture note | Orchestrator |
+| `needs-art` | Story requires a designed or built art asset | Architect or Orchestrator |
 | `needs-tests` | Needs tests or QA attention | Architect or DEV |
 | `needs-dev` | Tests are ready; implementation is next | QA |
 | `needs-review` | Implementation is pushed and ready for review | DEV |
@@ -34,6 +37,7 @@ When finishing, set the next label and post one comment stating what is done and
 
 | Domain | Owned folders |
 | --- | --- |
+| designer | `client/src/vehicle/model`, `client/public/models`, `design/` |
 | map | `client/src/world`, `client/public/map` |
 | vehicle | `client/src/vehicle` |
 | economy | `client/src/economy` |
@@ -46,6 +50,7 @@ When finishing, set the next label and post one comment stating what is done and
 
 - Orchestrator: “You are the Orchestrator. Read `agents/ORCHESTRATOR.md`.”
 - Architect: “You are the Architect for <story>. Read `agents/ARCHITECT.md`.”
+- Designer: “You are the Designer for <story>. Read `agents/DESIGNER.md`.”
 - QA: “You are the QA agent for <story>. Read `agents/QA.md`.”
 - Developer: “You are the DEV agent for <story>. Read `agents/DEV.md`.”
 - Workflow reference: “Read `agents/WORKFLOW.md` for role handoffs and labels.”

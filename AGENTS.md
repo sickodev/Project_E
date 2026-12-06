@@ -52,6 +52,7 @@ Keep scripts in `package.json` aligned with these commands. Codex and Antigravit
 
 | Agent | Owned folders |
 | --- | --- |
+| designer | `client/src/vehicle/model`, `client/public/models`, `design/` |
 | map | `client/src/world`, `client/public/map` |
 | vehicle | `client/src/vehicle` |
 | economy | `client/src/economy` |
@@ -59,5 +60,7 @@ Keep scripts in `package.json` aligned with these commands. Codex and Antigravit
 | net | `server/`, `client/src/net` |
 | qa | `e2e/` |
 | infra | Dockerfiles, `docker-compose.yml`, `.github/` |
+
+Role instructions are in `agents/ORCHESTRATOR.md`, `agents/ARCHITECT.md`, `agents/DESIGNER.md`, `agents/QA.md`, `agents/DEV.md`, and `agents/WORKFLOW.md`.
 
 Scripts for creating, shipping, and cleaning up agent worktrees live in `scripts/`.
